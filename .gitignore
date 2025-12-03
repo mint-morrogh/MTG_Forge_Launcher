@@ -1,0 +1,43 @@
+# PyInstaller build artifacts
+build/
+*.spec
+
+# Nuitka build artifacts
+*.build/
+*.dist/
+*.onefile-build/
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+*.egg-info/
+*.egg
+
+# Virtual environments
+venv/
+env/
+.venv/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS files
+Thumbs.db
+.DS_Store
+
+# Legacy distribution folder (deprecated)
+dist/
+
+# Build outputs - users build locally
+releases/windows/*.exe
+releases/macos/Forge Launcher
+releases/macos/Forge Launcher.app/
+
+# Claude memory folder
+.claude/
