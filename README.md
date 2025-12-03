@@ -1,8 +1,6 @@
 # Forge Launcher
 
-EDIT: Used to be "Forge Updater" but now it includes a Launcher so I've decided to rename the repo.
-
-A Python-based Forge Updater, Installer, and Launcher for **Windows** and **macOS**, packaged as an executable using PyInstaller. This utility simplifies the process of backing up, downloading, launching, and extracting the latest Forge SNAPSHOT and RELEASE updates directly into your local Forge directory.
+A Python-based Forge Updater, Installer, and Launcher for **Windows** and **macOS**, packaged as a standalone executable using Nuitka. This utility simplifies the process of backing up, downloading, launching, and extracting the latest Forge SNAPSHOT and RELEASE updates directly into your local Forge directory.
 
 ## Features
 
@@ -31,22 +29,28 @@ If you prefer to build from source:
 
 ### Requirements
 - Python 3.10+
-- Dependencies: `pip install customtkinter requests beautifulsoup4 pyinstaller`
+- **C Compiler** (required by Nuitka):
+  - **Windows**: Visual Studio Build Tools with "Desktop development with C++" workload
+  - **macOS**: Xcode Command Line Tools (`xcode-select --install`)
+  - **Linux**: GCC (`sudo apt install build-essential`)
+- Dependencies: `pip install -r requirements.txt`
 
 ### Windows
 Run the batch script from the project root:
 ```cmd
-build_windows.bat
+releases\windows\build_windows.bat
 ```
 Output: `releases/windows/forge_launcher.exe`
 
 ### macOS
 Run the shell script from the project root:
 ```bash
-chmod +x build_macos.sh
-./build_macos.sh
+chmod +x releases/macos/build_macos.sh
+./releases/macos/build_macos.sh
 ```
 Output: `releases/macos/Forge Launcher.app`
+
+**Note**: First Nuitka build takes longer (5-10 minutes) as it compiles Python to C. Subsequent builds are faster due to caching.
 
 **Note**: First launch on macOS may require right-click -> Open due to Gatekeeper security.
 
