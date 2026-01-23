@@ -1,0 +1,75 @@
+name: Build Releases
+
+on:
+  release:
+    types: [created]
+  workflow_dispatch:
+
+jobs:
+  build-windows:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install customtkinter requests beautifulsoup4 nuitka ordered-set pillow
+
+      - name: Build with Nuitka
+        run: |
+          python -m nuitka --onefile --windows-console-mode=disable --windows-icon-from-ico=assets/mtg_icon.ico --include-data-dir=assets=assets --include-package=customtkinter --enable-plugin=tk-inter --output-filename=ForgeLauncher.exe forge_launcher.py
+
+      - name: Upload Windows artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: ForgeLauncher-Windows
+          path: ForgeLauncher.exe
+
+      - name: Upload to Release
+        if: github.event_name == 'release'
+        uses: softprops/action-gh-release@v1
+        with:
+          files: ForgeLauncher.exe
+
+  build-macos:
+    runs-on: macos-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install customtkinter requests beautifulsoup4 nuitka ordered-set pillow
+
+      - name: Build with Nuitka
+        run: |
+          python -m nuitka --onefile --macos-create-app-bundle --macos-app-name="Forge Launcher" --macos-app-icon=assets/mtg_icon.png --include-data-dir=assets=assets --include-package=customtkinter --enable-plugin=tk-inter --output-filename="Forge Launcher" forge_launcher.py
+
+      - name: Zip the app bundle
+        run: |
+          zip -r ForgeLauncher-macOS.zip "Forge Launcher.app"
+
+      - name: Upload macOS artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: ForgeLauncher-macOS
+          path: ForgeLauncher-macOS.zip
+
+      - name: Upload to Release
+        if: github.event_name == 'release'
+        uses: softprops/action-gh-release@v1
+        with:
+          files: ForgeLauncher-macOS.zip
