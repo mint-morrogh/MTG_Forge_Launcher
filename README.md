@@ -16,12 +16,12 @@ A Python-based Forge Updater, Installer, and Launcher for **Windows** and **macO
 
 ## Download
 
-Pre-built executables are available in the `releases/` folder:
+Pre-built executables are available on the [GitHub Releases](https://github.com/mint-morrogh/MTG_Forge_Launcher/releases) page:
 
-- **Windows**: `releases/windows/forge_launcher.exe`
-- **macOS**: `releases/macos/Forge Launcher.app`
+- **Windows**: `ForgeLauncher-Windows.zip`
+- **macOS**: `ForgeLauncher-macOS.zip`
 
-Simply download the appropriate file for your platform.
+Download the appropriate zip file for your platform and extract it to your Forge directory.
 
 ## Build It Yourself
 
@@ -36,23 +36,22 @@ If you prefer to build from source:
 - Dependencies: `pip install -r requirements.txt`
 
 ### Windows
-Run the batch script from the project root:
+Run from the project root:
 ```cmd
-releases\windows\build_windows.bat
+python -m nuitka --standalone --onefile --windows-console-mode=disable --windows-icon-from-ico=assets/mtg_icon.ico --enable-plugin=tk-inter --output-filename=forge_launcher.exe --output-dir=releases/windows forge_launcher.py
 ```
 Output: `releases/windows/forge_launcher.exe`
 
 ### macOS
-Run the shell script from the project root:
+Run from the project root:
 ```bash
-chmod +x releases/macos/build_macos.sh
-./releases/macos/build_macos.sh
+python -m nuitka --standalone --onefile --macos-create-app-bundle --macos-app-icon=assets/mtg_icon.png --enable-plugin=tk-inter --output-filename=forge_launcher --output-dir=releases/macos forge_launcher.py
 ```
-Output: `releases/macos/Forge Launcher.app`
+Output: `releases/macos/forge_launcher.app`
 
 **Note**: First Nuitka build takes longer (5-10 minutes) as it compiles Python to C. Subsequent builds are faster due to caching.
 
-**Note**: First launch on macOS may require right-click -> Open due to Gatekeeper security.
+**Note**: On macOS, first launch may require right-click -> Open due to Gatekeeper security.
 
 ## Usage for Updating
 
