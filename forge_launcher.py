@@ -11,7 +11,12 @@ import subprocess
 import webbrowser
 import tkinter as tk
 
-os.chdir(os.path.dirname(os.path.abspath(sys.argv[0])))
+# Set working directory to where the app/executable is located
+_exe_path = os.path.dirname(os.path.abspath(sys.argv[0]))
+# On macOS, if running from .app bundle, go to the directory containing the .app
+if platform.system() == "Darwin" and ".app/Contents/MacOS" in _exe_path:
+    _exe_path = os.path.dirname(os.path.dirname(os.path.dirname(os.path.dirname(_exe_path))))
+os.chdir(_exe_path)
 
 IS_WINDOWS = platform.system() == "Windows"
 IS_MACOS = platform.system() == "Darwin"
