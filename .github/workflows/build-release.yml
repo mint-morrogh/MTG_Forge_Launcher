@@ -39,7 +39,7 @@ jobs:
           files: ForgeLauncher.exe
 
   build-macos:
-    runs-on: macos-13
+    runs-on: macos-latest
     steps:
       - name: Checkout code
         uses: actions/checkout@v4
@@ -51,7 +51,7 @@ jobs:
 
       - name: Install system dependencies
         run: |
-          brew install python-tk@3.11
+          brew install tcl-tk
 
       - name: Install Python dependencies
         run: |
