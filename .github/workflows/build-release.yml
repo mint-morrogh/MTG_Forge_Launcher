@@ -24,7 +24,7 @@ jobs:
 
       - name: Build with Nuitka
         run: |
-          python -m nuitka --onefile --windows-console-mode=disable --windows-icon-from-ico=assets/mtg_icon.ico --include-data-dir=assets=assets --include-package=customtkinter --enable-plugin=tk-inter --output-filename=ForgeLauncher.exe forge_launcher.py
+          python -m nuitka --onefile --assume-yes-for-downloads --windows-console-mode=disable --windows-icon-from-ico=assets/mtg_icon.ico --include-data-dir=assets=assets --include-package=customtkinter --enable-plugin=tk-inter --output-filename=ForgeLauncher.exe forge_launcher.py
 
       - name: Upload Windows artifact
         uses: actions/upload-artifact@v4
@@ -75,7 +75,7 @@ jobs:
 
       - name: Build with Nuitka
         run: |
-          python -m nuitka --onefile --macos-create-app-bundle --macos-app-name="Forge Launcher" --macos-app-icon=assets/mtg_icon.icns --include-data-dir=assets=assets --include-package=customtkinter --enable-plugin=tk-inter --output-filename="Forge Launcher" forge_launcher.py
+          python -m nuitka --onefile --assume-yes-for-downloads --macos-create-app-bundle --macos-app-name="Forge Launcher" --macos-app-icon=assets/mtg_icon.icns --include-data-dir=assets=assets --include-package=customtkinter --enable-plugin=tk-inter --output-filename="Forge Launcher" forge_launcher.py
 
       - name: Zip the app bundle
         run: |
