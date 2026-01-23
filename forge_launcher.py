@@ -409,9 +409,16 @@ def update_forge():
             shutil.move(release_folder, release_backup_folder)
 
         current_script = os.path.basename(sys.argv[0])
+        # On macOS, also exclude the .app bundle folder
+        exclude_items = ["Backup", current_script]
+        if IS_MACOS and ".app/Contents/MacOS" in os.path.abspath(sys.argv[0]):
+            # Get the .app folder name (e.g., "Forge Launcher.app")
+            app_path = os.path.abspath(sys.argv[0])
+            app_folder = app_path.split(".app/Contents/MacOS")[0] + ".app"
+            exclude_items.append(os.path.basename(app_folder))
         for item in os.listdir(current_dir):
             item_path = os.path.join(current_dir, item)
-            if item not in ["Backup", current_script]:
+            if item not in exclude_items:
                 backup_path = os.path.join(backup_folder, os.path.basename(item_path))
                 if os.path.exists(backup_path):
                     if os.path.isdir(backup_path):
